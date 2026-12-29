@@ -1,16 +1,18 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if(s.size() != t.size()) return false;
-        vector<int> check(256, 0);
+                vector<int> s1(26,0);
+        vector<int> t1(26,0);
+        
         for(int i = 0; i < s.size(); i++){
-            check[s[i]]++;
+            s1[s[i] - 'a']++;
         }
         for(int i = 0; i < t.size(); i++){
-            check[t[i]]--;
-            if(check[t[i]] < 0){
+            t1[t[i] - 'a']++;
+        }
+        for(int i = 0; i < 26; i++){
+            if(t1[i] != s1[i])
                 return false;
-            }
         }
         return true;
     }
